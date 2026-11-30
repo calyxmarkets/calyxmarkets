@@ -11,6 +11,7 @@ Tokenized stocks, ETFs and treasuries on Robinhood Chain, wrapped in a privacy l
   <a href="https://x.com/calyxmarkets"><img src="badges/x.svg" alt="X @calyxmarkets"></a>
   <img src="badges/chain.svg" alt="Robinhood Chain 4663">
   <a href="https://calyx.markets/rwa/shield"><img src="badges/shield.svg" alt="Shield live"></a>
+  <a href="https://calyx.markets/rwa/privacy-baskets"><img src="badges/privacy-baskets.svg" alt="Privacy Baskets live"></a>
   <a href="https://github.com/calyxmarkets/verify"><img src="badges/bytecode.svg" alt="Bytecode reproducible"></a>
   <img src="badges/groth16.svg" alt="Groth16 zero-knowledge">
 </p>
@@ -58,7 +59,39 @@ Every move carries a zero-knowledge proof, made in your browser.
 </tr>
 </table>
 
-## How it works
+## Privacy Baskets is live
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Own a basket of tokenized stocks without a public trail.**
+
+- Add USDG to one shared vault; your balance becomes notes only you can open
+- Buy and sell baskets in fixed lots, sent by a relayer with a **PLONK** proof made in your browser
+- Batches net buys against sells at the **Chainlink price**; only the difference is swapped
+- Create your own basket from 17 listed assets
+
+**[Open Privacy Baskets →](https://calyx.markets/rwa/privacy-baskets)**
+
+</td>
+<td width="50%" valign="top">
+
+| | |
+| --- | --- |
+| One order | 25 USDG buy · 0.2 unit sell |
+| Batch | ≥ 10 min and ≥ 5 orders |
+| Refund | every lot after 24 h if unsettled |
+| Slippage bound | 1 % from Chainlink |
+| Fee | 0.10 % of settled volume |
+| Setup | PLONK, universal (no ceremony) |
+| Upgradeable | No |
+
+</td>
+</tr>
+</table>
+
+## How Shield works
 
 <div align="center"><img src="flow.png" alt="Deposit, private balance, then send, swap or withdraw" width="100%"></div>
 
@@ -83,7 +116,7 @@ does not fit inside that bound returns to your private balance. Nothing ever fil
 
 The more people use the pool, the harder it is to link any withdrawal to any deposit.
 
-## Contracts on Robinhood Chain (4663)
+## Shield contracts on Robinhood Chain (4663)
 
 | Contract | Address | Role |
 | --- | --- | --- |
@@ -93,30 +126,51 @@ The more people use the pool, the harder it is to link any withdrawal to any dep
 | **PoseidonT4** | [`0x9735E268Bc86931848BB9f7B8D8A29B8C708d993`](https://robinhoodchain.blockscout.com/address/0x9735E268Bc86931848BB9f7B8D8A29B8C708d993) | Poseidon hash, three inputs: note commitments |
 | **PoseidonT3** | [`0x30Bf4ff2a7918BCfBDc9F831f24c1A04356eD448`](https://robinhoodchain.blockscout.com/address/0x30Bf4ff2a7918BCfBDc9F831f24c1A04356eD448) | Poseidon hash, two inputs: the Merkle tree |
 
-All five are verified on [Blockscout](https://robinhoodchain.blockscout.com) through Sourcify. Do not take our word for it:
+### Privacy Baskets contracts
+
+| Contract | Address | Role |
+| --- | --- | --- |
+| **PrivacyVault** | [`0x1ABbEE31Ab1BC08E7BaD28D805B826003922B450`](https://robinhoodchain.blockscout.com/address/0x1ABbEE31Ab1BC08E7BaD28D805B826003922B450) | One shared vault: notes, proofs, batches, claims and withdrawals |
+| **PrivacyBasketFactory** | [`0xFda8E993281894D0DF6237C601768e472fd9FA80`](https://robinhoodchain.blockscout.com/address/0xFda8E993281894D0DF6237C601768e472fd9FA80) | Creates baskets and registers them with the vault |
+| **SpendPlonkVerifier** | [`0xE1730F1d857d13C982Ec7d9d50cBb1700296d3d6`](https://robinhoodchain.blockscout.com/address/0xE1730F1d857d13C982Ec7d9d50cBb1700296d3d6) | PLONK verifier for the spend circuit |
+| **PublicBasketCreator** | [`0x1Af1e94aB31A03AfC4513e464EC30D89e9A09bA8`](https://robinhoodchain.blockscout.com/address/0x1Af1e94aB31A03AfC4513e464EC30D89e9A09bA8) | Lets anyone create a basket from listed assets |
+| **CalyxFeeSink** | [`0xfc054cB816Ea53939A66d3213076ea6de776862C`](https://robinhoodchain.blockscout.com/address/0xfc054cB816Ea53939A66d3213076ea6de776862C) | Receives the 0.10 % protocol fee for the treasury |
+
+### Baskets at launch
+
+| Basket | Address | Recipe (weights in %) |
+| --- | --- | --- |
+| **CTECH** · Big Tech | [`0x9Fe2305d8FE785a25a0eD9e8166E3E8600eCECCc`](https://robinhoodchain.blockscout.com/address/0x9Fe2305d8FE785a25a0eD9e8166E3E8600eCECCc) | AAPL 25 · NVDA 25 · MSFT 20 · GOOGL 15 · AMZN 15 |
+| **CCORE** · US Core | [`0x89B07869349359234f9FdA6981382Fc736257B7d`](https://robinhoodchain.blockscout.com/address/0x89B07869349359234f9FdA6981382Fc736257B7d) | SPY 60 · QQQ 40 |
+| **CCHIP** · AI Chips | [`0x2E596F7625fFA3cCe7923da0013DA47860011AA6`](https://robinhoodchain.blockscout.com/address/0x2E596F7625fFA3cCe7923da0013DA47860011AA6) | NVDA 40 · AMD 30 · TSM 30 |
+| **CCRYP** · Crypto Stocks | [`0x9a286b5936b5f987dFFdfA787951aa9AFe051464`](https://robinhoodchain.blockscout.com/address/0x9a286b5936b5f987dFFdfA787951aa9AFe051464) | COIN 50 · MSTR 50 |
+| **CSAFE** · Safe Haven | [`0x00008406a79422289811CFFE9173697244d9CaC5`](https://robinhoodchain.blockscout.com/address/0x00008406a79422289811CFFE9173697244d9CaC5) | GLD 40 · SGOV 40 · SLV 20 |
+| **CDISR** · Disruptors | [`0x43Bc4e2841109aB5465827d92707502464638360`](https://robinhoodchain.blockscout.com/address/0x43Bc4e2841109aB5465827d92707502464638360) | TSLA 35 · PLTR 35 · META 30 |
+
+Every contract above is verified on [Blockscout](https://robinhoodchain.blockscout.com) through Sourcify. Do not take our word for it:
 
 ```bash
 git clone https://github.com/calyxmarkets/contracts && cd contracts && npm ci && forge build
 git clone https://github.com/calyxmarkets/verify ../verify && node ../verify/verify.mjs --out out
 ```
 
-`verify` fetches the code from the chain, compares it byte for byte with your build, and checks every contract points at
+`verify` fetches the code of all 16 contracts from the chain, compares it byte for byte with your build, and checks every contract points at
 the others. It ends with `All checks passed: the chain runs exactly this source.`
 
 ## Repositories
 
 | Repository | What is inside |
 | --- | --- |
-| [**contracts**](https://github.com/calyxmarkets/contracts) | Shield in Solidity 0.8.26, its Circom circuit, the ceremony transcript, unit, fuzz, invariant, proof and fork tests |
+| [**contracts**](https://github.com/calyxmarkets/contracts) | Shield and Privacy Baskets in Solidity 0.8.26, their Circom circuits, the Shield ceremony transcript, unit, fuzz, invariant, proof and fork tests |
 | [**verify**](https://github.com/calyxmarkets/verify) | One dependency-free script that proves the chain runs exactly the source above |
-| [**interfaces**](https://github.com/calyxmarkets/interfaces) | ABIs, addresses and TypeScript exports for building on Shield |
-| [**docs**](https://github.com/calyxmarkets/docs) | How Shield works: notes, proofs, batches, fees, privacy and safety |
-| [**api**](https://github.com/calyxmarkets/api) | The public Shield API: pool state, batches, orders and relayer quotes |
+| [**interfaces**](https://github.com/calyxmarkets/interfaces) | ABIs, addresses and TypeScript exports for Shield and Privacy Baskets |
+| [**docs**](https://github.com/calyxmarkets/docs) | How Shield and Privacy Baskets work: notes, proofs, batches, fees, privacy and safety |
+| [**api**](https://github.com/calyxmarkets/api) | Public APIs: Shield and Privacy Baskets state, batches and relayer quotes |
 
 ## Calyx Veil
 
-Shield is the first petal of **Calyx Veil**, Calyx's family of privacy tools. Dark Pools, ZK credentials and Privacy
-Baskets come next, each published here on the day it opens.
+Shield and Privacy Baskets are the first petals of **Calyx Veil**, Calyx's family of privacy tools. Dark Pools come next,
+published here on the day they open.
 
 ---
 
