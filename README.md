@@ -11,6 +11,7 @@ Tokenized stocks, ETFs and treasuries on Robinhood Chain, wrapped in a privacy l
   <a href="https://x.com/calyxmarkets"><img src="badges/x.svg" alt="X @calyxmarkets"></a>
   <img src="badges/chain.svg" alt="Robinhood Chain 4663">
   <a href="https://calyx.markets/rwa/shield"><img src="badges/shield.svg" alt="Shield live"></a>
+  <a href="https://calyx.markets/rwa/private-perps"><img src="badges/private-perps.svg" alt="Private Perps live"></a>
   <a href="https://calyx.markets/rwa/privacy-baskets"><img src="badges/privacy-baskets.svg" alt="Privacy Baskets live"></a>
   <a href="https://github.com/calyxmarkets/verify"><img src="badges/bytecode.svg" alt="Bytecode reproducible"></a>
   <img src="badges/groth16.svg" alt="Groth16 zero-knowledge">
@@ -54,6 +55,37 @@ Every move carries a zero-knowledge proof, made in your browser.
 | Swap fee | 0.10% of what a filled order receives |
 | Upgradeable | No |
 | Withdrawals pausable | Never |
+
+</td>
+</tr>
+</table>
+
+## Private Perps is live
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Leverage on US stocks and Ethereum, with positions nobody can see.**
+
+- Long or short, market or limit, with take-profit and stop-loss, like any perps app
+- Size, side, leverage, entry, liquidation price and PnL stay **encrypted**; only batch totals are public
+- Orders settle in sealed batches at the **Chainlink price**: no slippage, nothing to front-run
+- Liquidations need a **zero-knowledge proof**: there is no public list of liquidation levels to hunt
+
+**[Open Private Perps →](https://calyx.markets/rwa/private-perps)**
+
+</td>
+<td width="50%" valign="top">
+
+| | |
+| --- | --- |
+| Markets | ETH 25x · NVDA, TSLA, AAPL 10x · SPY, QQQ 15x |
+| Proofs | Groth16 batch and close proofs, made in the browser and by the settler |
+| Proving keys | Phase-2 ceremony, beacon at block 127,444,322 |
+| Settlement | Sealed batches at the oracle price |
+| Escape hatch | Anyone settles a waiting order after 6 h |
+| Upgradeable | No |
 
 </td>
 </tr>
@@ -125,6 +157,14 @@ The more people use the pool, the harder it is to link any withdrawal to any dep
 | **JoinSplitVerifier** | [`0x19C00CBe332Cf5e5e598131910347ab45417d572`](https://robinhoodchain.blockscout.com/address/0x19C00CBe332Cf5e5e598131910347ab45417d572) | Groth16 verifier from the Calyx ceremony key |
 | **PoseidonT4** | [`0x9735E268Bc86931848BB9f7B8D8A29B8C708d993`](https://robinhoodchain.blockscout.com/address/0x9735E268Bc86931848BB9f7B8D8A29B8C708d993) | Poseidon hash, three inputs: note commitments |
 | **PoseidonT3** | [`0x30Bf4ff2a7918BCfBDc9F831f24c1A04356eD448`](https://robinhoodchain.blockscout.com/address/0x30Bf4ff2a7918BCfBDc9F831f24c1A04356eD448) | Poseidon hash, two inputs: the Merkle tree |
+
+### Private Perps contracts
+
+| Contract | Address | Role |
+| --- | --- | --- |
+| **CalyxPrivatePerps** | [`0x740297941f1efc0c102D62a9beb01576F73D80E6`](https://robinhoodchain.blockscout.com/address/0x740297941f1efc0c102D62a9beb01576F73D80E6) | Notes, hidden orders, batch settlement, funding and the liquidity vault |
+| **PerpBatchVerifier** | [`0x225f1E3191629d82FdA612a9431e285dAB995A68`](https://robinhoodchain.blockscout.com/address/0x225f1E3191629d82FdA612a9431e285dAB995A68) | Groth16 verifier of the batch circuit |
+| **PerpCloseVerifier** | [`0xbC22520df7049E3A48cC4F8619213f2630922713`](https://robinhoodchain.blockscout.com/address/0xbC22520df7049E3A48cC4F8619213f2630922713) | Groth16 verifier of the close circuit |
 
 ### Privacy Baskets contracts
 
